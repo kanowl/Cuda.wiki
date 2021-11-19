@@ -51,11 +51,16 @@ Cuda compilation tools, release 9.2, V9.2.88
 
 ### 8. Ejecutar el código dado a continuación:
 
-% % cu
+%%cu
 #include <iostream>
+
     int
+
     main()
+
 {
+
     std::cout << "Welcome To CUDA\n";
+
     return 0;
 }
