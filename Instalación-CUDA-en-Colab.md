@@ -55,7 +55,9 @@ Cuda compilation tools, release 9.2, V9.2.88
 %%cu
 /****** Hello World Cuda *******/
 #include <stdio.h>
+
 #include <math.h>
+
 #include <cuda_runtime.h>
 
 #define BLOCKSPERGRID  512
