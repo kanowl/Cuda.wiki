@@ -51,16 +51,56 @@ Cuda compilation tools, release 9.2, V9.2.88
 
 ### 8. Ejecutar el código dado a continuación:
 
+
 %%cu
-#include <iostream>
+/****** Hello World Cuda *******/
+#include <stdio.h>
+#include <math.h>
+#include <cuda_runtime.h>
 
-    int
+#define BLOCKSPERGRID  512
+#define NUMTHREADS 8192
+#define ITERATIONS 16e09
 
-    main()
+/*****************************************************************************
+/*kernel
+*****************************************************************************/
 
-{
 
-    std::cout << "Welcome To CUDA\n";
+__global__ void HolaMundo()
+{   
+     printf("Hello thread \n");
+    
+   
+}
 
+
+/******************************************************************************/
+
+
+int main()
+{   
+    int blocksPerGrid, threadsPerBlock, i, size;
+    long int iterations;
+    int totalThreads;
+    double *h_pitotal, *d_pitotal;
+    
+    blocksPerGrid = BLOCKSPERGRID;
+    cudaError_t err = cudaSuccess;
+
+    size = sizeof(double)*NUMTHREADS;
+    h_pitotal = (double *)malloc(size);
+ 
+    // Lanzar KERNEL
+    threadsPerBlock = NUMTHREADS/blocksPerGrid;
+    totalThreads = blocksPerGrid * threadsPerBlock;
+    iterations = ITERATIONS;
+    printf("CUDA kernel launch with %d blocks of %d threads Total: %i       \n", blocksPerGrid, threadsPerBlock, totalThreads  );
+    HolaMundo<<<1, 1>>>();
+  
+    // Free host memory
+    free(h_pitotal);
+    err = cudaDeviceReset();
+   
     return 0;
 }
